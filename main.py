@@ -1,18 +1,23 @@
+
 # main.py
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
 import numpy as np
 
+# Initialize FastAPI
 app = FastAPI(
     telemetry={
         "logs": False
     }
+)
 
-
-# Load trained model
+# Load trained ML model
 model = joblib.load("it_package_model.pkl")
 
+
+# Input data validation
 class CareerInput(BaseModel):
     Experience: int
     CurrentPackage: float
@@ -20,12 +25,19 @@ class CareerInput(BaseModel):
     Certifications: int
     CodingLevel: int
 
+
+# Home API
 @app.get("/")
 def read_root():
-    return {"message": "IT Career Upskilling Prediction API is live 🚀"}
+    return {
+        "message": "IT Career Upskilling Prediction API is live 🚀"
+    }
 
+
+# Prediction API
 @app.post("/predict")
 def predict(data: CareerInput):
+
     input_data = np.array([[
         data.Experience,
         data.CurrentPackage,
@@ -49,3 +61,4 @@ def predict(data: CareerInput):
             else "Learn DevOps, Cloud and AI to unlock 10+ LPA opportunities"
         )
     }
+
