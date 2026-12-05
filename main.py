@@ -4,8 +4,8 @@ from pydantic import BaseModel
 import joblib
 import numpy as np
 
-app = FastAPI()
-telemetry={
+app = FastAPI(
+    telemetry={
         "logs": False
     }
 )
