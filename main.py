@@ -8,7 +8,7 @@ app = FastAPI(
     telemetry={
         "logs": False
     }
-)
+
 
 # Load trained model
 model = joblib.load("it_package_model.pkl")
